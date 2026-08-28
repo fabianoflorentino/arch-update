@@ -131,6 +131,7 @@ msgstr ""
 #: src/lib/flatpak_unused_packages.sh:21 src/lib/kernel_reboot.sh:15
 #: src/lib/list_packages.sh:166 src/lib/orphan_packages.sh:21
 #: src/lib/packages_cache.sh:30 src/lib/pacnew_files.sh:21
+#: src/lib/snapshot.sh:31
 #, sh-format
 msgid "Y"
 msgstr "I"
@@ -138,6 +139,7 @@ msgstr "I"
 #: src/lib/flatpak_unused_packages.sh:21 src/lib/kernel_reboot.sh:15
 #: src/lib/list_packages.sh:166 src/lib/orphan_packages.sh:21
 #: src/lib/packages_cache.sh:30 src/lib/pacnew_files.sh:21
+#: src/lib/snapshot.sh:31
 #, sh-format
 msgid "y"
 msgstr "i"
@@ -751,6 +753,54 @@ msgstr ""
 #, sh-format
 msgid "No service requiring a post upgrade restart found\\n"
 msgstr "Nem található frissítés utáni újraindítást igénylő szolgáltatás\\n"
+
+#: src/lib/snapshot.sh:13
+#, sh-format
+msgid "The root filesystem is not on btrfs, skipping the snapshot step\\n"
+msgstr ""
+
+#: src/lib/snapshot.sh:24
+#, sh-format
+msgid ""
+"A btrfs filesystem has been detected, but no configured snapshot tool "
+"(timeshift or snapper) has been found\\nSkipping the snapshot step\\n"
+msgstr ""
+
+#: src/lib/snapshot.sh:26
+#, sh-format
+msgid ""
+"Snapshot:\\nA btrfs filesystem with ${snapshot_tool} support has been "
+"detected\\n"
+msgstr ""
+
+#: src/lib/snapshot.sh:27
+#, sh-format
+msgid ""
+"Would you like to create a ${snapshot_tool} snapshot of the system before "
+"updating? [Y/n]"
+msgstr ""
+
+#: src/lib/snapshot.sh:33
+#, sh-format
+msgid "Creating Snapshot...\\n"
+msgstr ""
+
+#: src/lib/snapshot.sh:39 src/lib/snapshot.sh:48
+#, fuzzy, sh-format
+msgid "The snapshot has been created\\n"
+msgstr "A frissítés meg lett szakítva\\n"
+
+#: src/lib/snapshot.sh:42 src/lib/snapshot.sh:51
+#, fuzzy, sh-format
+msgid ""
+"An error has occurred during the snapshot creation\\nThe update has been "
+"aborted\\n"
+msgstr "Hiba történt a frissítési folyamat közben\\nA frissítés megszakadt\\n"
+
+#: src/lib/snapshot.sh:58
+#, fuzzy, sh-format
+msgid "The snapshot hasn't been created\\n"
+msgstr "A frissítés meg lett szakítva\\n"
 
 #: src/lib/tray.sh:20
 #, sh-format

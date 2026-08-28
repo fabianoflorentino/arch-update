@@ -24,6 +24,10 @@ if [ -n "${proceed_with_update}" ]; then
 	# shellcheck source=src/lib/list_news.sh
 	source "${libdir}/list_news.sh"
 
+	# Source the "snapshot" library which offers to create a btrfs snapshot (via timeshift or snapper) before updating the system
+	# shellcheck source=src/lib/snapshot.sh
+	source "${libdir}/snapshot.sh"
+
 	# Source the "update" library which updates packages
 	# shellcheck source=src/lib/update.sh
 	source "${libdir}/update.sh"

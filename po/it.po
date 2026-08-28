@@ -132,6 +132,7 @@ msgstr ""
 #: src/lib/flatpak_unused_packages.sh:21 src/lib/kernel_reboot.sh:15
 #: src/lib/list_packages.sh:166 src/lib/orphan_packages.sh:21
 #: src/lib/packages_cache.sh:30 src/lib/pacnew_files.sh:21
+#: src/lib/snapshot.sh:31
 #, sh-format
 msgid "Y"
 msgstr "S"
@@ -139,6 +140,7 @@ msgstr "S"
 #: src/lib/flatpak_unused_packages.sh:21 src/lib/kernel_reboot.sh:15
 #: src/lib/list_packages.sh:166 src/lib/orphan_packages.sh:21
 #: src/lib/packages_cache.sh:30 src/lib/pacnew_files.sh:21
+#: src/lib/snapshot.sh:31
 #, sh-format
 msgid "y"
 msgstr "s"
@@ -260,8 +262,8 @@ msgstr ""
 "  -c, --check       Controlla gli aggiornamenti disponibili, cambia l'icona "
 "nel vassoio di sistema e invia una notifica desktop contenente il numero "
 "degli aggiornamenti disponibili (se ci sono nuovi aggiornamenti disponibili "
-"rispetto all'ultimo controllo). Opzionalmente, aggiungere l'argomento "
-"'--enable' per abilitare i controlli automatici degli aggiornamenti."
+"rispetto all'ultimo controllo). Opzionalmente, aggiungere l'argomento '--"
+"enable' per abilitare i controlli automatici degli aggiornamenti."
 
 #: src/lib/help.sh:17
 #, sh-format
@@ -760,6 +762,56 @@ msgid "No service requiring a post upgrade restart found\\n"
 msgstr ""
 "Nessun servizio che richiede un riavvio post aggiornamento è stato trovato\\n"
 
+#: src/lib/snapshot.sh:13
+#, sh-format
+msgid "The root filesystem is not on btrfs, skipping the snapshot step\\n"
+msgstr ""
+
+#: src/lib/snapshot.sh:24
+#, sh-format
+msgid ""
+"A btrfs filesystem has been detected, but no configured snapshot tool "
+"(timeshift or snapper) has been found\\nSkipping the snapshot step\\n"
+msgstr ""
+
+#: src/lib/snapshot.sh:26
+#, sh-format
+msgid ""
+"Snapshot:\\nA btrfs filesystem with ${snapshot_tool} support has been "
+"detected\\n"
+msgstr ""
+
+#: src/lib/snapshot.sh:27
+#, sh-format
+msgid ""
+"Would you like to create a ${snapshot_tool} snapshot of the system before "
+"updating? [Y/n]"
+msgstr ""
+
+#: src/lib/snapshot.sh:33
+#, sh-format
+msgid "Creating Snapshot...\\n"
+msgstr ""
+
+#: src/lib/snapshot.sh:39 src/lib/snapshot.sh:48
+#, fuzzy, sh-format
+msgid "The snapshot has been created\\n"
+msgstr "L'aggiornamento è stato interrotto\\n"
+
+#: src/lib/snapshot.sh:42 src/lib/snapshot.sh:51
+#, fuzzy, sh-format
+msgid ""
+"An error has occurred during the snapshot creation\\nThe update has been "
+"aborted\\n"
+msgstr ""
+"Un errore si è verificato durante il processo di "
+"aggiornamento\\nL'aggiornamento è stato interrotto\\n"
+
+#: src/lib/snapshot.sh:58
+#, fuzzy, sh-format
+msgid "The snapshot hasn't been created\\n"
+msgstr "L'aggiornamento è stato interrotto\\n"
+
 #: src/lib/tray.sh:20
 #, sh-format
 msgid "${_name} tray desktop file not found"
@@ -776,8 +828,9 @@ msgid ""
 "The '${tray_desktop_file_autostart}' file has been created, the ${_name} "
 "systray applet will be automatically started at boot\\n"
 msgstr ""
-"Il file '${tray_desktop_file_autostart}' è stato creato, l'applet della barra "
-"delle applicazioni ${_name} verrà eseguito automaticamente all'avvio del sistema\\n"
+"Il file '${tray_desktop_file_autostart}' è stato creato, l'applet della "
+"barra delle applicazioni ${_name} verrà eseguito automaticamente all'avvio "
+"del sistema\\n"
 
 #: src/lib/tray.sh:62
 #, sh-format
